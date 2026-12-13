@@ -1,0 +1,279 @@
+
+* {
+  box-sizing: border-box;
+}
+
+.nonveg-container {
+  width: 100%;
+  min-height: 100vh;
+  padding: 25px 6%;
+  background: #fffdf5;
+  font-family: 'Inter', Arial, sans-serif;
+}
+
+/* Heading */
+
+.nonveg-heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.nonveg-heading h1 {
+  color: #08752d;
+  font-size: 30px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.nonveg-heading p {
+  color: #777;
+  font-size: 15px;
+}
+
+/* Product grid */
+
+.nonveg-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 25px;
+  max-width: 1050px;
+  margin: auto;
+}
+
+/* Product card */
+
+.nonveg-card {
+  background: white;
+  border-radius: 13px;
+  overflow: hidden;
+  border: 1px solid #eeeeee;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+  transition: 0.3s ease;
+}
+
+.nonveg-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 7px 18px rgba(0, 0, 0, 0.12);
+}
+
+/* Product image */
+
+.nonveg-image {
+  width: 100%;
+  height: 190px;
+  position: relative;
+  overflow: hidden;
+}
+
+.nonveg-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.nonveg-card:hover .nonveg-image img {
+  transform: scale(1.05);
+}
+
+/* Fresh badge */
+
+.fresh-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #08752d;
+  color: white;
+  padding: 9px 13px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* Discount badge */
+
+.discount {
+  position: absolute;
+  top: 12px;
+  right: 10px;
+  background: #ff7900;
+  color: white;
+  padding: 6px 9px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+/* Product details */
+
+.nonveg-details {
+  padding: 15px;
+}
+
+.nonveg-details h3 {
+  text-align: center;
+  font-size: 17px;
+  color: #252525;
+  min-height: 42px;
+  margin: 0 0 8px;
+  font-weight: 700;
+}
+
+.weight {
+  text-align: center;
+  color: #888;
+  font-size: 13px;
+  margin: 8px 0 15px;
+}
+
+/* Price section */
+
+.price-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0;
+}
+
+.price {
+  color: #222;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.old-price {
+  color: #999;
+  font-size: 14px;
+  text-decoration: line-through;
+}
+
+/* White ADD button */
+
+.add-button {
+  display: block;
+  width: 100%;
+  background: white;
+  color: #08752d;
+  border: 1px solid #08752d;
+  border-radius: 8px;
+  padding: 10px 15px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.add-button:hover {
+  background: #08752d;
+  color: white;
+  transform: scale(1.05);
+  box-shadow: 0 4px 10px rgba(8, 117, 45, 0.2);
+}
+
+.add-button:active {
+  transform: scale(0.90);
+}
+
+/* Green quantity selector */
+
+.quantity-control {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #08752d;
+  border-radius: 8px;
+  padding: 5px 8px;
+  animation: popIn 0.3s ease;
+}
+
+.quantity-control button {
+  width: 32px;
+  height: 32px;
+  background: white;
+  color: #08752d;
+  border: none;
+  border-radius: 6px;
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.quantity-control button:hover {
+  background: #e2f5e6;
+  transform: scale(1.1);
+}
+
+.quantity-control span {
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+/* Pop animation */
+
+@keyframes popIn {
+  0% {
+    transform: scale(0.75);
+    opacity: 0;
+  }
+
+  70% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Responsive design */
+
+@media (max-width: 1000px) {
+  .nonveg-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .nonveg-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+  }
+
+  .nonveg-container {
+    padding: 20px 4%;
+  }
+
+  .nonveg-heading h1 {
+    font-size: 24px;
+  }
+
+  .nonveg-image {
+    height: 160px;
+  }
+}
+
+@media (max-width: 400px) {
+  .nonveg-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .nonveg-details {
+    padding: 10px;
+  }
+
+  .nonveg-details h3 {
+    font-size: 14px;
+  }
+
+  .price {
+    font-size: 16px;
+  }
+}
